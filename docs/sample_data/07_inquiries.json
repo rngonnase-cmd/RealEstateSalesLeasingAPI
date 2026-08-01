@@ -1,0 +1,74 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/inquiries/",
+    "detail": "GET /api/inquiries/{id}/",
+    "respond": "PATCH /api/inquiries/{id}/respond/ (agent/admin only)"
+  },
+
+  "create_request": {
+    "property": "12582333-32a8-46e5-b77a-358f14c60338",
+    "name": "Alice Nguyen",
+    "email": "user1@example.com",
+    "phone_number": "+1-555-0101",
+    "message": "Is this apartment still available? I'd like to schedule a viewing this weekend."
+  },
+
+  "respond_request": {
+    "agent_response": "Yes, it's still available! I've sent you an email with viewing time slots for this weekend."
+  },
+
+  "results": [
+    {
+      "id": "4e305fdf-c1e7-440c-9985-b64a49ba7cbf",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "user": "79c5f8dc-ea09-4852-b76f-b1312668ebed",
+      "name": "Alice Nguyen",
+      "email": "user1@example.com",
+      "phone_number": "+1-555-0101",
+      "message": "Is this apartment still available? I'd like to schedule a viewing this weekend.",
+      "status": "open",
+      "agent_response": "",
+      "responded_at": null,
+      "created_at": "2026-02-18T09:00:00Z"
+    },
+    {
+      "id": "1d42e5ab-7c37-41ce-ae15-bfeb1edf5bc8",
+      "property": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "user": "059baa97-1fd0-49b9-907d-62d95bdb4926",
+      "name": "Ben Carter",
+      "email": "user2@example.com",
+      "phone_number": "+1-555-0102",
+      "message": "Does the villa come with the furniture shown in the listing photos?",
+      "status": "responded",
+      "agent_response": "Yes, the furniture package shown is included in the listed price.",
+      "responded_at": "2026-02-19T14:00:00Z",
+      "created_at": "2026-02-18T10:30:00Z"
+    },
+    {
+      "id": "527f367e-9f4f-4e7d-bf91-7a5b6a680bea",
+      "property": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+      "user": null,
+      "name": "Daniel Osei",
+      "email": "daniel.osei@example.com",
+      "phone_number": "+1-555-0177",
+      "message": "What are the lease terms for this office space? Looking for a 2-year commitment.",
+      "status": "open",
+      "agent_response": "",
+      "responded_at": null,
+      "created_at": "2026-02-19T16:45:00Z"
+    },
+    {
+      "id": "45563fe8-87d1-4803-9d14-a31a37206696",
+      "property": "8270fb97-e71f-4a05-ab64-3655f5990965",
+      "user": "efe089d3-23da-4f82-b9dd-32c878fbb1e8",
+      "name": "Chloe Martins",
+      "email": "user3@example.com",
+      "phone_number": "+1-555-0103",
+      "message": "I saw this listed as leased - are you still accepting backup offers?",
+      "status": "closed",
+      "agent_response": "Thanks for reaching out, but we are no longer accepting backup offers on this property.",
+      "responded_at": "2026-02-21T09:15:00Z",
+      "created_at": "2026-02-20T08:00:00Z"
+    }
+  ]
+}

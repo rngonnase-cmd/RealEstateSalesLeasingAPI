@@ -1,0 +1,248 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/properties/ (list uses PropertyListSerializer, create/detail use PropertyDetailSerializer)",
+    "detail": "GET/PUT/PATCH/DELETE /api/properties/{id}/"
+  },
+
+  "create_request": {
+    "title": "Sunset Ridge Family Home",
+    "description": "A spacious 4-bedroom home with a large backyard, perfect for families, located minutes from top-rated schools.",
+    "price": "425000.00",
+    "property_type": "350eea72-eb94-4f0a-b580-bc4c593d2252",
+    "status": "for_sale",
+    "publish_state": "published",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "square_feet": 2400,
+    "address": "742 Sunset Ridge Drive",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "USA",
+    "latitude": 30.2672,
+    "longitude": -97.7431,
+    "amenities": ["parking", "garden", "air_conditioning", "security_system"],
+    "featured": false,
+    "is_available": true
+  },
+
+  "list_results": [
+    {
+      "id": "12582333-32a8-46e5-b77a-358f14c60338",
+      "title": "Modern Downtown Apartment",
+      "slug": "modern-downtown-apartment",
+      "price": "185000.00",
+      "property_type": "apartment",
+      "status": "for_sale",
+      "publish_state": "published",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "square_feet": 1100,
+      "city": "Austin",
+      "state": "Texas",
+      "country": "USA",
+      "featured": true,
+      "is_available": true,
+      "primary_image": "https://picsum.photos/seed/prop1-main/1200/800",
+      "average_rating": 4.5,
+      "created_at": "2026-02-01T10:00:00Z"
+    },
+    {
+      "id": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "title": "Luxury Villa with Pool",
+      "slug": "luxury-villa-with-pool",
+      "price": "950000.00",
+      "property_type": "villa",
+      "status": "for_sale",
+      "publish_state": "published",
+      "bedrooms": 5,
+      "bathrooms": 4,
+      "square_feet": 4200,
+      "city": "Miami",
+      "state": "Florida",
+      "country": "USA",
+      "featured": true,
+      "is_available": true,
+      "primary_image": "https://picsum.photos/seed/prop2-main/1200/800",
+      "average_rating": 4.0,
+      "created_at": "2026-02-03T12:00:00Z"
+    },
+    {
+      "id": "17e616c5-cba2-4a40-81e7-2d6915f3303e",
+      "title": "Cozy Studio for Rent",
+      "slug": "cozy-studio-for-rent",
+      "price": "950.00",
+      "property_type": "apartment",
+      "status": "for_rent",
+      "publish_state": "published",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "square_feet": 480,
+      "city": "Seattle",
+      "state": "Washington",
+      "country": "USA",
+      "featured": false,
+      "is_available": true,
+      "primary_image": "https://picsum.photos/seed/prop3-main/1200/800",
+      "average_rating": 3.0,
+      "created_at": "2026-02-05T09:30:00Z"
+    },
+    {
+      "id": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+      "title": "Prime Office Space",
+      "slug": "prime-office-space",
+      "price": "3200.00",
+      "property_type": "office-space",
+      "status": "for_rent",
+      "publish_state": "published",
+      "bedrooms": 0,
+      "bathrooms": 2,
+      "square_feet": 2200,
+      "city": "Chicago",
+      "state": "Illinois",
+      "country": "USA",
+      "featured": false,
+      "is_available": true,
+      "primary_image": "https://picsum.photos/seed/prop4-main/1200/800",
+      "average_rating": null,
+      "created_at": "2026-02-07T14:15:00Z"
+    },
+    {
+      "id": "7fcdbfb2-66f4-44e4-a1ce-63e9bfb5c72b",
+      "title": "Residential Land Plot",
+      "slug": "residential-land-plot",
+      "price": "75000.00",
+      "property_type": "land",
+      "status": "for_sale",
+      "publish_state": "draft",
+      "bedrooms": 0,
+      "bathrooms": 0,
+      "square_feet": 8000,
+      "city": "Denver",
+      "state": "Colorado",
+      "country": "USA",
+      "featured": false,
+      "is_available": true,
+      "primary_image": null,
+      "average_rating": null,
+      "created_at": "2026-02-10T11:00:00Z"
+    },
+    {
+      "id": "8270fb97-e71f-4a05-ab64-3655f5990965",
+      "title": "Leased Commercial Building",
+      "slug": "leased-commercial-building",
+      "price": "1250000.00",
+      "property_type": "commercial-building",
+      "status": "leased",
+      "publish_state": "published",
+      "bedrooms": 0,
+      "bathrooms": 3,
+      "square_feet": 6000,
+      "city": "Chicago",
+      "state": "Illinois",
+      "country": "USA",
+      "featured": false,
+      "is_available": false,
+      "primary_image": "https://picsum.photos/seed/prop6-main/1200/800",
+      "average_rating": 4.0,
+      "created_at": "2026-02-12T15:45:00Z"
+    }
+  ],
+
+  "detail_example": {
+    "id": "12582333-32a8-46e5-b77a-358f14c60338",
+    "title": "Modern Downtown Apartment",
+    "slug": "modern-downtown-apartment",
+    "description": "A bright, newly renovated 2-bedroom apartment in the heart of downtown, walking distance to restaurants, transit, and shops.",
+    "price": "185000.00",
+    "property_type": "44f43f3f-bb18-428f-be3d-a17a12eabc1d",
+    "property_type_detail": "Apartment",
+    "status": "for_sale",
+    "publish_state": "published",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "square_feet": 1100,
+    "address": "500 Congress Avenue, Unit 12B",
+    "city": "Austin",
+    "state": "Texas",
+    "country": "USA",
+    "latitude": 30.2672,
+    "longitude": -97.7431,
+    "amenities": ["parking", "gym", "pool", "elevator", "pet_friendly"],
+    "featured": true,
+    "is_available": true,
+    "views_count": 342,
+    "images": [
+      {
+        "id": "3495c6fb-c9b8-44e3-977d-257c986017a4",
+        "image": "https://picsum.photos/seed/prop1-main/1200/800",
+        "is_primary": true,
+        "caption": "Living room with skyline view",
+        "uploaded_at": "2026-02-01T10:05:00Z"
+      },
+      {
+        "id": "ea91902d-1a1f-4c77-9216-dd789b7db228",
+        "image": "https://picsum.photos/seed/prop1-alt/1200/800",
+        "is_primary": false,
+        "caption": "Renovated kitchen",
+        "uploaded_at": "2026-02-01T10:06:00Z"
+      }
+    ],
+    "created_by": "agent1@example.com (agent)",
+    "average_rating": 4.5,
+    "created_at": "2026-02-01T10:00:00Z",
+    "updated_at": "2026-02-20T08:30:00Z"
+  },
+
+  "property_image_upload_request_note": "uploaded_images is a write-only multipart field (list of image files) sent alongside the other property fields; it is not present in JSON responses.",
+
+  "images": [
+    {
+      "id": "3495c6fb-c9b8-44e3-977d-257c986017a4",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "image": "https://picsum.photos/seed/prop1-main/1200/800",
+      "is_primary": true,
+      "caption": "Living room with skyline view",
+      "uploaded_at": "2026-02-01T10:05:00Z"
+    },
+    {
+      "id": "ea91902d-1a1f-4c77-9216-dd789b7db228",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "image": "https://picsum.photos/seed/prop1-alt/1200/800",
+      "is_primary": false,
+      "caption": "Renovated kitchen",
+      "uploaded_at": "2026-02-01T10:06:00Z"
+    },
+    {
+      "id": "17a6e0c5-44d3-4b9b-bc0b-794e7dca9dbc",
+      "property": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "image": "https://picsum.photos/seed/prop2-main/1200/800",
+      "is_primary": true,
+      "caption": "Villa exterior and private pool",
+      "uploaded_at": "2026-02-03T12:05:00Z"
+    },
+    {
+      "id": "2d41b1f7-7f57-4a52-9d5f-a4a7cb8fd89c",
+      "property": "17e616c5-cba2-4a40-81e7-2d6915f3303e",
+      "image": "https://picsum.photos/seed/prop3-main/1200/800",
+      "is_primary": true,
+      "caption": "Studio layout",
+      "uploaded_at": "2026-02-05T09:35:00Z"
+    },
+    {
+      "id": "6e7a2b8d-4574-43d6-8ebe-83e197bb39f2",
+      "property": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+      "image": "https://picsum.photos/seed/prop4-main/1200/800",
+      "is_primary": true,
+      "caption": "Open-plan office floor",
+      "uploaded_at": "2026-02-07T14:20:00Z"
+    },
+    {
+      "id": "c84b49f6-c9ac-4af0-9281-380f49266f65",
+      "property": "8270fb97-e71f-4a05-ab64-3655f5990965",
+      "image": "https://picsum.photos/seed/prop6-main/1200/800",
+      "is_primary": true,
+      "caption": "Street-facing storefront",
+      "uploaded_at": "2026-02-12T15:50:00Z"
+    }
+  ]
+}

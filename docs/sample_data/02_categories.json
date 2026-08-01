@@ -1,0 +1,54 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/categories/",
+    "detail": "GET/PUT/PATCH/DELETE /api/categories/{id}/"
+  },
+
+  "create_request": {
+    "name": "Penthouse",
+    "description": "Luxury top-floor units with panoramic views."
+  },
+
+  "results": [
+    {
+      "id": "44f43f3f-bb18-428f-be3d-a17a12eabc1d",
+      "name": "Apartment",
+      "slug": "apartment",
+      "description": "Multi-unit residential buildings, ranging from studios to multi-bedroom units.",
+      "created_at": "2026-01-02T09:00:00Z",
+      "updated_at": "2026-01-02T09:00:00Z"
+    },
+    {
+      "id": "9233d81f-d51b-4bc2-add0-184eb3c3a422",
+      "name": "Villa",
+      "slug": "villa",
+      "description": "Standalone luxury residences, often with private gardens or pools.",
+      "created_at": "2026-01-02T09:05:00Z",
+      "updated_at": "2026-01-02T09:05:00Z"
+    },
+    {
+      "id": "11eeee0b-7d26-4549-9d6a-1c5b3b51f999",
+      "name": "Office Space",
+      "slug": "office-space",
+      "description": "Commercial office units suitable for businesses of all sizes.",
+      "created_at": "2026-01-02T09:10:00Z",
+      "updated_at": "2026-01-02T09:10:00Z"
+    },
+    {
+      "id": "b18dd2d3-3f4b-4372-ad80-97066aae23bf",
+      "name": "Land",
+      "slug": "land",
+      "description": "Vacant residential or agricultural land plots.",
+      "created_at": "2026-01-02T09:15:00Z",
+      "updated_at": "2026-01-02T09:15:00Z"
+    },
+    {
+      "id": "1e33be3c-56d4-4b13-ab02-596867a975ea",
+      "name": "Commercial Building",
+      "slug": "commercial-building",
+      "description": "Retail and mixed-use buildings for commercial tenants.",
+      "created_at": "2026-01-02T09:20:00Z",
+      "updated_at": "2026-01-02T09:20:00Z"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/favorites/",
+    "detail": "GET/DELETE /api/favorites/{id}/"
+  },
+
+  "create_request": {
+    "property": "12582333-32a8-46e5-b77a-358f14c60338"
+  },
+
+  "results": [
+    {
+      "id": "5e5d9d84-6503-4b88-9171-ec8c7f8f92d2",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "property_detail": {
+        "id": "12582333-32a8-46e5-b77a-358f14c60338",
+        "title": "Modern Downtown Apartment",
+        "slug": "modern-downtown-apartment",
+        "price": "185000.00",
+        "property_type": "apartment",
+        "status": "for_sale",
+        "publish_state": "published",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "square_feet": 1100,
+        "city": "Austin",
+        "state": "Texas",
+        "country": "USA",
+        "featured": true,
+        "is_available": true,
+        "primary_image": "https://picsum.photos/seed/prop1-main/1200/800",
+        "average_rating": 4.5,
+        "created_at": "2026-02-01T10:00:00Z"
+      },
+      "created_at": "2026-02-15T08:00:00Z"
+    },
+    {
+      "id": "cd940141-ea35-484f-9802-fc23ac82c8b9",
+      "property": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "property_detail": {
+        "id": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+        "title": "Luxury Villa with Pool",
+        "slug": "luxury-villa-with-pool",
+        "price": "950000.00",
+        "property_type": "villa",
+        "status": "for_sale",
+        "publish_state": "published",
+        "bedrooms": 5,
+        "bathrooms": 4,
+        "square_feet": 4200,
+        "city": "Miami",
+        "state": "Florida",
+        "country": "USA",
+        "featured": true,
+        "is_available": true,
+        "primary_image": "https://picsum.photos/seed/prop2-main/1200/800",
+        "average_rating": 4.0,
+        "created_at": "2026-02-03T12:00:00Z"
+      },
+      "created_at": "2026-02-15T08:05:00Z"
+    },
+    {
+      "id": "72047db9-0f2a-496f-afb1-d029bcf87802",
+      "property": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+      "property_detail": {
+        "id": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+        "title": "Prime Office Space",
+        "slug": "prime-office-space",
+        "price": "3200.00",
+        "property_type": "office-space",
+        "status": "for_rent",
+        "publish_state": "published",
+        "bedrooms": 0,
+        "bathrooms": 2,
+        "square_feet": 2200,
+        "city": "Chicago",
+        "state": "Illinois",
+        "country": "USA",
+        "featured": false,
+        "is_available": true,
+        "primary_image": "https://picsum.photos/seed/prop4-main/1200/800",
+        "average_rating": null,
+        "created_at": "2026-02-07T14:15:00Z"
+      },
+      "created_at": "2026-02-16T09:30:00Z"
+    },
+    {
+      "id": "b903df00-0ab6-475d-8d12-2f4c7ff74e4c",
+      "property": "8270fb97-e71f-4a05-ab64-3655f5990965",
+      "property_detail": {
+        "id": "8270fb97-e71f-4a05-ab64-3655f5990965",
+        "title": "Leased Commercial Building",
+        "slug": "leased-commercial-building",
+        "price": "1250000.00",
+        "property_type": "commercial-building",
+        "status": "leased",
+        "publish_state": "published",
+        "bedrooms": 0,
+        "bathrooms": 3,
+        "square_feet": 6000,
+        "city": "Chicago",
+        "state": "Illinois",
+        "country": "USA",
+        "featured": false,
+        "is_available": false,
+        "primary_image": "https://picsum.photos/seed/prop6-main/1200/800",
+        "average_rating": 4.0,
+        "created_at": "2026-02-12T15:45:00Z"
+      },
+      "created_at": "2026-02-17T11:15:00Z"
+    }
+  ]
+}

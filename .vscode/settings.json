@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "real-estate-db",
+            "database": "${workspaceFolder:Real Estate Sales Leasing API}/db.sqlite3"
+        }
+    ],
+    "sqltools.useNodeRuntime": true
+}

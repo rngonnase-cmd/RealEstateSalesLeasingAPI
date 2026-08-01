@@ -1,0 +1,66 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/reviews/",
+    "note": "A review must target either 'property' or 'agent' (not both, not neither)."
+  },
+
+  "create_request_property_review": {
+    "property": "12582333-32a8-46e5-b77a-358f14c60338",
+    "rating": 5,
+    "comment": "Great location and the agent was very responsive. Highly recommend!"
+  },
+
+  "create_request_agent_review": {
+    "agent": "283e2642-861b-4bc9-a315-1c33f786bd84",
+    "rating": 5,
+    "comment": "Marcus made the whole buying process painless from start to finish."
+  },
+
+  "results": [
+    {
+      "id": "2a48572a-94ae-47f3-a06e-76dc78ecf979",
+      "user": "user1@example.com (user)",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "agent": null,
+      "rating": 5,
+      "comment": "Great location and the agent was very responsive. Highly recommend!",
+      "created_at": "2026-02-10T09:00:00Z"
+    },
+    {
+      "id": "7db09a0a-d5e5-4cb6-abe2-4583f40dc3d3",
+      "user": "user2@example.com (user)",
+      "property": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "agent": null,
+      "rating": 4,
+      "comment": "Beautiful villa, pool was immaculate. Price is steep but worth it.",
+      "created_at": "2026-02-11T13:20:00Z"
+    },
+    {
+      "id": "71f992f2-c69e-418f-8f1c-62f8e3ac69fb",
+      "user": "user3@example.com (user)",
+      "property": null,
+      "agent": "283e2642-861b-4bc9-a315-1c33f786bd84",
+      "rating": 5,
+      "comment": "Marcus made the whole buying process painless from start to finish.",
+      "created_at": "2026-02-12T10:45:00Z"
+    },
+    {
+      "id": "6512751b-4c8a-4bf7-ab6b-6821946af4b5",
+      "user": "user1@example.com (user)",
+      "property": "17e616c5-cba2-4a40-81e7-2d6915f3303e",
+      "agent": null,
+      "rating": 3,
+      "comment": "Decent studio for the price, but street noise was noticeable at night.",
+      "created_at": "2026-02-13T18:10:00Z"
+    },
+    {
+      "id": "a9813625-fd55-4e3e-889f-118643e2f5bc",
+      "user": "user2@example.com (user)",
+      "property": null,
+      "agent": "9c575d73-f5ad-463c-b6a8-331711cc3347",
+      "rating": 4,
+      "comment": "Priya was knowledgeable about the commercial leasing market and negotiated well.",
+      "created_at": "2026-02-14T15:30:00Z"
+    }
+  ]
+}

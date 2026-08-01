@@ -1,0 +1,97 @@
+{
+  "_endpoints": {
+    "register": "POST /api/agents/register/",
+    "me": "GET/PUT/PATCH /api/agents/me/",
+    "list": "GET /api/agents/ (approved agents only, public)",
+    "detail": "GET /api/agents/{id}/",
+    "admin_pending": "GET /api/admin/agents/pending/",
+    "admin_approve": "PATCH /api/admin/agents/{id}/approve/",
+    "admin_reject": "PATCH /api/admin/agents/{id}/reject/"
+  },
+
+  "register_request": {
+    "agency_name": "Skyline Realty Group",
+    "bio": "10+ years helping families find their dream homes across the metro area.",
+    "license_number": "RE-2026-00456",
+    "years_of_experience": 10
+  },
+
+  "reject_request": {
+    "rejection_reason": "License number could not be verified with the state registry."
+  },
+
+  "results": [
+    {
+      "id": "283e2642-861b-4bc9-a315-1c33f786bd84",
+      "user": {
+        "id": "8c19c2c2-fd21-4da8-ae50-a107fc95565a",
+        "username": "agent1",
+        "email": "agent1@example.com",
+        "first_name": "Marcus",
+        "last_name": "Reed",
+        "phone_number": "+1-555-0111",
+        "role": "agent",
+        "is_verified": true,
+        "created_at": "2026-01-05T10:15:00Z"
+      },
+      "agency_name": "Skyline Realty Group",
+      "bio": "10+ years helping families find their dream homes across the metro area.",
+      "license_number": "RE-2026-00456",
+      "years_of_experience": 10,
+      "profile_picture": "https://picsum.photos/seed/agent1-profile/400/400",
+      "status": "approved",
+      "is_verified_badge": true,
+      "rejection_reason": "",
+      "created_at": "2026-01-05T10:20:00Z",
+      "updated_at": "2026-01-20T08:00:00Z"
+    },
+    {
+      "id": "9c575d73-f5ad-463c-b6a8-331711cc3347",
+      "user": {
+        "id": "f077fca6-ca81-458d-9850-3c263efbefa8",
+        "username": "agent2",
+        "email": "agent2@example.com",
+        "first_name": "Priya",
+        "last_name": "Sharma",
+        "phone_number": "+1-555-0112",
+        "role": "agent",
+        "is_verified": true,
+        "created_at": "2026-01-06T11:00:00Z"
+      },
+      "agency_name": "Harbor View Properties",
+      "bio": "Specializing in commercial leasing and investment properties.",
+      "license_number": "RE-2026-00789",
+      "years_of_experience": 6,
+      "profile_picture": "https://picsum.photos/seed/agent2-profile/400/400",
+      "status": "approved",
+      "is_verified_badge": true,
+      "rejection_reason": "",
+      "created_at": "2026-01-06T11:10:00Z",
+      "updated_at": "2026-01-21T08:00:00Z"
+    },
+    {
+      "id": "d71aacb6-eba4-4d66-bd96-f94478a4587a",
+      "user": {
+        "id": "efe089d3-23da-4f82-b9dd-32c878fbb1e8",
+        "username": "user3",
+        "email": "user3@example.com",
+        "first_name": "Chloe",
+        "last_name": "Martins",
+        "phone_number": "+1-555-0103",
+        "role": "user",
+        "is_verified": false,
+        "created_at": "2026-01-18T16:20:00Z"
+      },
+      "agency_name": "Martins Realty",
+      "bio": "New agent applicant awaiting review.",
+      "license_number": "RE-2026-01123",
+      "years_of_experience": 1,
+      "profile_picture": null,
+      "status": "pending",
+      "is_verified_badge": false,
+      "rejection_reason": "",
+      "created_at": "2026-07-28T14:00:00Z",
+      "updated_at": "2026-07-28T14:00:00Z"
+    }
+  ]
+}

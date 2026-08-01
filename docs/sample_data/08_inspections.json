@@ -1,0 +1,49 @@
+{
+  "_endpoints": {
+    "list_create": "GET/POST /api/inspections/",
+    "status_update": "PATCH /api/inspections/{id}/status/ (agent/admin only)"
+  },
+
+  "create_request": {
+    "property": "12582333-32a8-46e5-b77a-358f14c60338",
+    "scheduled_date": "2026-08-05T15:00:00Z",
+    "notes": "Prefer a weekday afternoon slot if possible."
+  },
+
+  "status_update_request": {
+    "status": "approved"
+  },
+
+  "results": [
+    {
+      "id": "58465d77-d5cf-40c9-8eb4-f06be4db5794",
+      "property": "12582333-32a8-46e5-b77a-358f14c60338",
+      "user": "79c5f8dc-ea09-4852-b76f-b1312668ebed",
+      "scheduled_date": "2026-08-05T15:00:00Z",
+      "notes": "Prefer a weekday afternoon slot if possible.",
+      "status": "pending",
+      "created_at": "2026-07-28T09:00:00Z",
+      "updated_at": "2026-07-28T09:00:00Z"
+    },
+    {
+      "id": "a0846a24-a7f1-491e-838e-2c2114f8030e",
+      "property": "0bde063d-c6de-4c25-bf2d-b908af17f952",
+      "user": "059baa97-1fd0-49b9-907d-62d95bdb4926",
+      "scheduled_date": "2026-08-06T13:30:00Z",
+      "notes": "Bringing a contractor to assess the pool area.",
+      "status": "approved",
+      "created_at": "2026-07-27T11:20:00Z",
+      "updated_at": "2026-07-29T09:00:00Z"
+    },
+    {
+      "id": "d8373a23-7614-4f4e-b984-0243473dcc92",
+      "property": "f211a93b-ca2d-4cf2-bcbe-db9e459c1b16",
+      "user": "efe089d3-23da-4f82-b9dd-32c878fbb1e8",
+      "scheduled_date": "2026-07-20T10:00:00Z",
+      "notes": "",
+      "status": "completed",
+      "created_at": "2026-07-14T08:45:00Z",
+      "updated_at": "2026-07-20T11:00:00Z"
+    }
+  ]
+}

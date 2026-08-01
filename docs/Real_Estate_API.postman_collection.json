@@ -1,0 +1,424 @@
+{
+  "info": {
+    "name": "Real Estate Sales & Leasing Management System API",
+    "description": "Postman collection for the Django REST Framework Real Estate capstone API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "access_token", "value": "" },
+    { "key": "refresh_token", "value": "" },
+    { "key": "property_id", "value": "" },
+    { "key": "category_id", "value": "" },
+    { "key": "agent_profile_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/register/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"johnuser\",\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPass123!\",\n  \"password_confirm\": \"StrongPass123!\",\n  \"first_name\": \"John\",\n  \"last_name\": \"Doe\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/login/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/refresh/",
+            "body": { "mode": "raw", "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}" }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/auth/logout/",
+            "body": { "mode": "raw", "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}" }
+          }
+        },
+        {
+          "name": "Request Password Reset",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/reset-password/",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\"\n}" }
+          }
+        },
+        {
+          "name": "Confirm Password Reset",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/reset-password/confirm/",
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"<token-from-email>\",\n  \"new_password\": \"NewPass123!\"\n}" }
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/verify-email/",
+            "body": { "mode": "raw", "raw": "{\n  \"token\": \"<token-from-email>\"\n}" }
+          }
+        },
+        {
+          "name": "Get/Update Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/auth/profile/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "item": [
+        {
+          "name": "Register as Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/agents/register/",
+            "body": { "mode": "raw", "raw": "{\n  \"agency_name\": \"Jane Realty\",\n  \"bio\": \"Experienced agent\",\n  \"license_number\": \"LIC123\",\n  \"years_of_experience\": 5\n}" }
+          }
+        },
+        {
+          "name": "My Agent Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/agents/me/"
+          }
+        },
+        {
+          "name": "List Approved Agents",
+          "request": { "method": "GET", "url": "{{base_url}}/agents/" }
+        },
+        {
+          "name": "Admin: Pending Agents",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/admin/agents/pending/"
+          }
+        },
+        {
+          "name": "Admin: Approve Agent",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/admin/agents/{{agent_profile_id}}/approve/"
+          }
+        },
+        {
+          "name": "Admin: Reject Agent",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/admin/agents/{{agent_profile_id}}/reject/",
+            "body": { "mode": "raw", "raw": "{\n  \"rejection_reason\": \"Incomplete documentation\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{base_url}}/categories/" } },
+        {
+          "name": "Create Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/categories/",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Apartment\",\n  \"description\": \"Apartment units\"\n}" }
+          }
+        },
+        {
+          "name": "Update Category (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/categories/{{category_id}}/",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Apartments\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Category (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/categories/{{category_id}}/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "List/Search/Filter Properties",
+          "request": { "method": "GET", "url": "{{base_url}}/properties/?search=duplex&city=Lagos&min_price=500000&max_price=3000000&bedrooms=3&status=for_rent" }
+        },
+        {
+          "name": "Create Property (Approved Agent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/properties/",
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Cozy 3BR Apartment\",\n  \"description\": \"A lovely apartment\",\n  \"price\": \"1500000.00\",\n  \"property_type\": \"{{category_id}}\",\n  \"status\": \"for_rent\",\n  \"publish_state\": \"published\",\n  \"bedrooms\": 3,\n  \"bathrooms\": 2,\n  \"square_feet\": 1200,\n  \"address\": \"12 Admiralty Way\",\n  \"city\": \"Lagos\",\n  \"state\": \"Lagos\",\n  \"country\": \"Nigeria\",\n  \"amenities\": [\"pool\", \"gym\"]\n}" }
+          }
+        },
+        { "name": "Retrieve Property", "request": { "method": "GET", "url": "{{base_url}}/properties/{{property_id}}/" } },
+        {
+          "name": "Update Property (Owner/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/properties/{{property_id}}/",
+            "body": { "mode": "raw", "raw": "{\n  \"price\": \"1600000.00\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Property (Owner/Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/properties/{{property_id}}/"
+          }
+        },
+        {
+          "name": "Upload Property Images",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/properties/{{property_id}}/images/",
+            "body": { "mode": "formdata", "formdata": [{ "key": "images", "type": "file", "src": [] }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "List My Favorites",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/favorites/" }
+        },
+        {
+          "name": "Save Property to Favorites",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/favorites/",
+            "body": { "mode": "raw", "raw": "{\n  \"property\": \"{{property_id}}\"\n}" }
+          }
+        },
+        {
+          "name": "Remove Favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/favorites/<favorite_id>/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inquiries",
+      "item": [
+        {
+          "name": "Submit Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/inquiries/",
+            "body": { "mode": "raw", "raw": "{\n  \"property\": \"{{property_id}}\",\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone_number\": \"08012345678\",\n  \"message\": \"Is this still available?\"\n}" }
+          }
+        },
+        {
+          "name": "List Inquiries",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/inquiries/" }
+        },
+        {
+          "name": "Retrieve Inquiry",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/inquiries/<inquiry_id>/" }
+        },
+        {
+          "name": "Agent Respond to Inquiry",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/inquiries/<inquiry_id>/respond/",
+            "body": { "mode": "raw", "raw": "{\n  \"agent_response\": \"Yes, it is still available.\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inspections",
+      "item": [
+        {
+          "name": "Book Inspection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/inspections/",
+            "body": { "mode": "raw", "raw": "{\n  \"property\": \"{{property_id}}\",\n  \"scheduled_date\": \"2026-08-01T10:00:00Z\",\n  \"notes\": \"Weekend visit\"\n}" }
+          }
+        },
+        {
+          "name": "List Inspections",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/inspections/" }
+        },
+        {
+          "name": "Update Inspection Status (Agent)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/inspections/<inspection_id>/status/",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"approved\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "List Reviews",
+          "request": { "method": "GET", "url": "{{base_url}}/reviews/?property={{property_id}}" }
+        },
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/reviews/",
+            "body": { "mode": "raw", "raw": "{\n  \"property\": \"{{property_id}}\",\n  \"rating\": 5,\n  \"comment\": \"Great place\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/notifications/" }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": "{{base_url}}/notifications/<notification_id>/read/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Agent Analytics",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/analytics/agent/" }
+        },
+        {
+          "name": "Admin Analytics",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/analytics/admin/" }
+        }
+      ]
+    },
+    {
+      "name": "Admin Management",
+      "item": [
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/users/" }
+        },
+        {
+          "name": "Manage User",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/users/<user_id>/" }
+        },
+        {
+          "name": "List All Properties (incl. drafts)",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/properties/" }
+        },
+        {
+          "name": "Suspend Listing",
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/properties/{{property_id}}/suspend/" }
+        },
+        {
+          "name": "Toggle Featured Listing",
+          "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/properties/{{property_id}}/feature/" }
+        },
+        {
+          "name": "View All Inquiries",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }], "url": "{{base_url}}/admin/inquiries/" }
+        }
+      ]
+    }
+  ]
+}

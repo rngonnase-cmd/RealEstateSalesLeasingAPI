@@ -1,0 +1,49 @@
+{
+  "_endpoints": {
+    "list": "GET /api/notifications/ (current user's notifications)",
+    "mark_read": "PATCH /api/notifications/{id}/read/"
+  },
+
+  "results": [
+    {
+      "id": "d71aacb6-eba4-4d66-bd96-f94478a4587a",
+      "notification_type": "listing_approval",
+      "title": "Listing Published",
+      "message": "Your listing 'Modern Downtown Apartment' has been published and is now live.",
+      "is_read": true,
+      "created_at": "2026-02-01T10:01:00Z"
+    },
+    {
+      "id": "250ec2d9-5715-4673-8527-84ab5d8c6c1e",
+      "notification_type": "inquiry",
+      "title": "New Inquiry Received",
+      "message": "You have a new inquiry from Alice Nguyen about 'Modern Downtown Apartment'.",
+      "is_read": false,
+      "created_at": "2026-02-18T09:01:00Z"
+    },
+    {
+      "id": "e0a66776-b027-4111-86ba-c246df4e4acf",
+      "notification_type": "inspection_reminder",
+      "title": "Upcoming Inspection",
+      "message": "Reminder: your inspection for 'Luxury Villa with Pool' is scheduled for 2026-08-06 13:30 UTC.",
+      "is_read": false,
+      "created_at": "2026-08-05T08:00:00Z"
+    },
+    {
+      "id": "a8ca7809-773e-47f3-9c62-3391f5006aec",
+      "notification_type": "agent_approval",
+      "title": "Agent Application Approved",
+      "message": "Congratulations! Your agent application has been approved.",
+      "is_read": true,
+      "created_at": "2026-01-06T11:12:00Z"
+    },
+    {
+      "id": "3ad27ff7-62b6-49a4-874a-9178d72eb016",
+      "notification_type": "general",
+      "title": "Welcome to Real Estate Sales & Leasing",
+      "message": "Thanks for joining! Start browsing listings or add your first favorite property.",
+      "is_read": false,
+      "created_at": "2026-01-15T09:31:00Z"
+    }
+  ]
+}
